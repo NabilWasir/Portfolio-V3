@@ -1,0 +1,19 @@
+/* Projects */
+
+.project-group { margin-top: clamp(40px, 7vh, 64px); }
+.project-group > h2 { margin-bottom: 8px; }
+.project-group > hr { margin-bottom: 8px; }
+
+.project-list { display: grid; }
+.project { padding: 20px 0; }
+.project .row-title { font-size: 1.15rem; }
+.project-desc { margin-top: 6px; max-width: 42rem; line-height: 1.65; }
+.project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
+.project-source { color: var(--color-accent); font-size: 0.88rem; }
+
+@media screen and (min-width: 900px) {
+  .project-group { display: grid; grid-template-columns: 240px 1fr; column-gap: 48px; }
+  .project-group > h2 { grid-column: 1; margin: 0; }
+  .project-group > hr { display: none; }
+  .project-group > .project-list { grid-column: 2; grid-row: 1 / span 2; margin-top: -20px; }
+}

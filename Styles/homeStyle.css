@@ -1,0 +1,53 @@
+/* Home */
+
+.home { padding-top: clamp(32px, 10vh, 110px); }
+
+/* Slide-in only (no fade), so the text is visible from the first paint */
+.home .hero > * { animation: hero-in 0.5s ease-out both; }
+.home .hero > :nth-child(2) { animation-delay: 0.05s; }
+.home .hero > :nth-child(3) { animation-delay: 0.1s; }
+.home .hero > :nth-child(4) { animation-delay: 0.15s; }
+.home .hero > :nth-child(5) { animation-delay: 0.2s; }
+
+@keyframes hero-in {
+  from { transform: translateY(12px); }
+  to { transform: none; }
+}
+
+.hero-grid { display: grid; gap: 28px; align-items: center; }
+.portrait { order: -1; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px var(--color-soft-line); animation: hero-in 0.5s ease-out both; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+
+.name .hl { color: var(--color-highlight); }
+.name { font-size: clamp(2.1rem, 1rem + 5vw, 4.6rem); }
+.about { margin-top: 20px; color: var(--color-accent); max-width: 44rem; }
+.home-line { width: 150px; margin-top: 24px; }
+.home-description { margin-top: 24px; max-width: 40rem; line-height: 1.75; }
+.home .actions { margin-top: 32px; }
+
+.status { display: flex; align-items: center; gap: 10px; margin-top: 28px; font-size: 0.95rem; }
+.status::before {
+  content: ""; width: 9px; height: 9px; flex: none; border-radius: 50%;
+  background: var(--color-highlight);
+}
+
+.home-section { margin-top: clamp(56px, 9vh, 88px); }
+.home-section h3 { margin-bottom: 18px; }
+.work-list { display: grid; gap: 6px; }
+.work-list .row { min-height: 44px; align-items: center; }
+.home-section .text-link { display: inline-block; margin-top: 18px; }
+
+@media screen and (min-width: 640px) {
+  .portrait { width: 150px; height: 150px; }
+}
+
+@media screen and (min-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) clamp(280px, 30vw, 380px); gap: 56px; }
+  .portrait { order: 0; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 24px; }
+  .portrait img { object-position: 50% 15%; }
+  .name { font-size: clamp(2.6rem, 1rem + 3.4vw, 4rem); }
+}
+
+@media screen and (min-width: 1024px) {
+  .home-line { width: 360px; }
+}

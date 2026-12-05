@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Component templates (not part of the public site)</title>
+  <link rel="icon" href="../images/logo-dark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Cantarell:wght@400;700&family=Poppins:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../Styles/homeStyle.css" />
+  <link rel="stylesheet" href="../Styles/projectStyles.css" />
+  <link rel="stylesheet" href="../Styles/qualificationStyles.css" />
+  <link rel="stylesheet" href="../Styles/contactStyles.css" />
+  <style>
+    .tpl { max-width: 1100px; margin: 0 auto; padding: 32px var(--gutter) 90px; }
+    .tpl-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .tpl h1 { font-size: clamp(1.8rem, 1rem + 3vw, 3rem); }
+    .tpl .intro { margin-top: 12px; max-width: 46rem; }
+    .tpl-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .tpl-toc a { padding: 5px 12px; border-radius: 999px; background: var(--color-primary); color: var(--color-accent); font-size: 0.88rem; text-decoration: none; }
+    .tpl-toc a:hover { color: var(--color-highlight); }
+    .card { margin-top: 32px; padding: 22px; border: 1px solid var(--color-soft-line); border-radius: 18px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .card h2 { font-size: 1.4rem; }
+    .what { margin-top: 8px; font-size: 0.98rem; }
+    .needs { margin-top: 4px; font-size: 0.85rem; }
+    .demo { margin-top: 16px; padding: 24px; border: 1px dashed var(--color-soft-line); border-radius: 14px; overflow: auto; }
+    .demo-nav { display: flex; justify-content: center; padding-top: 40px; }
+    .demo .site-nav { position: relative; left: auto; right: auto; bottom: auto; margin: 0; animation: none; }
+    .demo .project-group { margin-top: 0; }
+    .demo .site-header { padding: 0; }
+    pre { margin-top: 14px; padding: 16px; max-height: 360px; overflow: auto; border-radius: 12px; background: var(--color-primary); color: var(--color-secondary); font: 0.82rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; }
+    .copy, .tpl-theme { min-height: 38px; padding: 0 14px; border: 1px solid var(--color-line); border-radius: 10px; background: transparent; color: var(--color-secondary); font: 0.9rem "Cantarell", sans-serif; cursor: pointer; }
+    .copy:hover, .tpl-theme:hover { background: var(--color-secondary); color: var(--color-background); }
+    .copy.done { background: var(--color-highlight); border-color: var(--color-highlight); color: var(--color-on-highlight); }
+    .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+    .sw { display: grid; gap: 4px; font-size: 0.8rem; color: var(--color-accent); }
+    .sw i { display: block; width: 92px; height: 44px; border-radius: 10px; box-shadow: 0 0 0 1px var(--color-soft-line); }
+  </style>
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <main class="tpl">
+    <div class="tpl-top">
+      <div>
+        <h1>Component templates</h1>
+        <p class="intro">Every section and component used on this site, ready to copy. Each card shows the live result and the code. Press <b>Copy code</b>, paste it into a page, and change the text. This file is for you only: it is hidden from Google and not linked from the site.</p>
+      </div>
+      <button type="button" class="tpl-theme" id="tpl-theme">Switch theme</button>
+    </div>
+    <ul class="tpl-toc"><li><a href="#header">Header: logo with edit button</a></li><li><a href="#navbar">Navbar: floating icon bar</a></li><li><a href="#page-title">Page title block</a></li><li><a href="#hero">Home hero with portrait</a></li><li><a href="#buttons">Buttons and links</a></li><li><a href="#tags">Tags (chips)</a></li><li><a href="#skills-home">Home section: heading + tags</a></li><li><a href="#work-list">Home section: selected work list</a></li><li><a href="#project-group">Projects: group with project cards</a></li><li><a href="#profile-block">Qualifications: title + profile block</a></li><li><a href="#timeline">Qualifications: education timeline</a></li><li><a href="#skills-q">Qualifications: skills section</a></li><li><a href="#experience">Qualifications: experience entries</a></li><li><a href="#details">Contact: details rows</a></li><li><a href="#form">Contact: message form</a></li><li><a href="#cta">Call-to-action block</a></li><li><a href="#footer">Footer</a></li><li><a href="#extras">Extra blocks (what Customize's + Add inserts)</a></li><li><a href="#align">Alignment attribute</a></li><li><a href="#tokens">Colors and fonts</a></li></ul>
+    
+    <section class="card" id="header">
+      <div class="card-head"><h2>Header: logo with edit button</h2><button type="button" class="copy" data-target="code-header">Copy code</button></div>
+      <p class="what">Logo in the top-left. Clicking it slides the Edit button out beside it (script.js + customize.js handle this). Put it right after &lt;body&gt;.</p>
+      <p class="needs">Needs: styles.css, script.js, customize.js</p>
+      <div class="demo"><header class="site-header">
+  <div class="brand open" id="brand">
+    <button type="button" class="logo" id="logo-toggle" aria-expanded="false" aria-controls="brand-extra" aria-label="Your Name logo. Show or hide the edit button">
+      <img class="logo-for-dark" src="../images/logo-dark.svg" alt="" width="52" height="52" />
+      <img class="logo-for-light" src="../images/logo-light.svg" alt="" width="52" height="52" />
+    </button>
+    <div class="brand-extra" id="brand-extra">
+      <button type="button" class="edit-btn" id="customize" aria-pressed="false" aria-label="Customize this page"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 6.5L33.5 14L13 34.5L4.5 35.5L5.5 27L26 6.5Z"/><path d="M22 10.5L29.5 18"/></svg><span class="edit-label">Edit</span></button>
+    </div>
+  </div>
+</header></div>
+      <pre><code id="code-header">&lt;header class="site-header"&gt;
+  &lt;div class="brand" id="brand"&gt;
+    &lt;button type="button" class="logo" id="logo-toggle" aria-expanded="false" aria-controls="brand-extra" aria-label="Your Name logo. Show or hide the edit button"&gt;
+      &lt;img class="logo-for-dark" src="../images/logo-dark.svg" alt="" width="52" height="52" /&gt;
+      &lt;img class="logo-for-light" src="../images/logo-light.svg" alt="" width="52" height="52" /&gt;
+    &lt;/button&gt;
+    &lt;div class="brand-extra" id="brand-extra"&gt;
+      &lt;button type="button" class="edit-btn" id="customize" aria-pressed="false" aria-label="Customize this page"&gt;&lt;svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M26 6.5L33.5 14L13 34.5L4.5 35.5L5.5 27L26 6.5Z"/&gt;&lt;path d="M22 10.5L29.5 18"/&gt;&lt;/svg&gt;&lt;span class="edit-label"&gt;Edit&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+    </section>
+    <section class="card" id="navbar">
+      <div class="card-head"><h2>Navbar: floating icon bar</h2><button type="button" class="copy" data-target="code-navbar">Copy code</button></div>
+      <p class="what">Bottom navigation: 4 pages, theme toggle, then your coding-site profiles. Add aria-current="page" to the link of the page you are on. Icons live in /images.</p>
+      <p class="needs">Needs: styles.css, script.js (dock effect + scrolling)</p>
+      <div class="demo demo-nav"><nav class="site-nav" aria-label="Main navigation">
+<div class="nav-scroll">
+  <ul class="nav-group">
+    <li><a class="nav-icon" href="../index.html" data-label="Home" aria-label="Home"><img src="../images/home.svg" alt="" width="40" height="40"></a></li>
+    <li><a class="nav-icon" href="../Pages/project.html" data-label="Projects" aria-label="Projects"><img src="../images/project.svg" alt="" width="40" height="40"></a></li>
+    <li><a class="nav-icon" href="../Pages/qualification.html" data-label="Qualifications" aria-label="Qualifications"><img src="../images/qualification.svg" alt="" width="40" height="40"></a></li>
+    <li><a class="nav-icon" href="../Pages/contact.html" data-label="Contact" aria-label="Contact"><img src="../images/contact.svg" alt="" width="40" height="40"></a></li>
+    <li><button type="button" class="nav-icon" id="mode" data-label="Switch to light mode" aria-label="Switch to light mode" aria-pressed="false" data-icon-light="../images/light-mode.svg" data-icon-dark="../images/dark-mode.svg"><img src="../images/light-mode.svg" alt="" width="40" height="40"></button></li>
+  </ul>
+  <span class="nav-divider" aria-hidden="true"></span>
+  <ul class="nav-group">
+    <li><a class="nav-icon" href="https://github.com/NabilWasir" target="_blank" rel="me noopener noreferrer" data-label="GitHub" aria-label="GitHub (opens in a new tab)"><img src="../images/github.svg" alt="" width="40" height="40"></a></li>
+    <li><a class="nav-icon" href="https://www.frontendmentor.io/profile/NabilWasir" target="_blank" rel="me noopener noreferrer" data-label="Frontend Mentor" aria-label="Frontend Mentor (opens in a new tab)"><img src="../images/Frontend_Mentor_Logo.svg" alt="" width="40" height="40"></a></li>
+    <li><a class="nav-icon" href="https://judge.beecrowd.com/en/profile/1178637" target="_blank" rel="me noopener noreferrer" data-label="Beecrowd" aria-label="Beecrowd (opens in a new tab)"><img src="../images/beecrowd.svg" alt="" width="40" height="40"></a></li>
+    <li><a class="nav-icon" href="https://codeforces.com/profile/Nabil_Wasir" target="_blank" rel="me noopener noreferrer" data-label="Codeforces" aria-label="Codeforces (opens in a new tab)"><img src="../images/codeforces.svg" alt="" width="40" height="40"></a></li>
+  </ul>
+</div>
+</nav></div>
+      <pre><code id="code-navbar">&lt;nav class="site-nav" aria-label="Main navigation"&gt;
+&lt;div class="nav-scroll"&gt;
+  &lt;ul class="nav-group"&gt;
+    &lt;li&gt;&lt;a class="nav-icon" href="../index.html" data-label="Home" aria-label="Home"&gt;&lt;img src="../images/home.svg" alt="" width="40" height="40"&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="nav-icon" href="../Pages/project.html" data-label="Projects" aria-label="Projects"&gt;&lt;img src="../images/project.svg" alt="" width="40" height="40"&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="nav-icon" href="../Pages/qualification.html" data-label="Qualifications" aria-label="Qualifications"&gt;&lt;img src="../images/qualification.svg" alt="" width="40" height="40"&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="nav-icon" href="../Pages/contact.html" data-label="Contact" aria-label="Contact"&gt;&lt;img src="../images/contact.svg" alt="" width="40" height="40"&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="nav-icon" id="mode" data-label="Switch to light mode" aria-label="Switch to light mode" aria-pressed="false" data-icon-light="../images/light-mode.svg" data-icon-dark="../images/dark-mode.svg"&gt;&lt;img src="../images/light-mode.svg" alt="" width="40" height="40"&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;span class="nav-divider" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;ul class="nav-group"&gt;
+    &lt;li&gt;&lt;a class="nav-icon" href="https://github.com/NabilWasir" target="_blank" rel="me noopener noreferrer" data-label="GitHub" aria-label="GitHub (opens in a new tab)"&gt;&lt;img src="../images/github.svg" alt="" width="40" height="40"&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="nav-icon" href="https://www.frontendmentor.io/profile/NabilWasir" target="_blank" rel="me noopener noreferrer" data-label="Frontend Mentor" aria-label="Frontend Mentor (opens in a new tab)"&gt;&lt;img src="../images/Frontend_Mentor_Logo.svg" alt="" width="40" height="40"&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="nav-icon" href="https://judge.beecrowd.com/en/profile/1178637" target="_blank" rel="me noopener noreferrer" data-label="Beecrowd" aria-label="Beecrowd (opens in a new tab)"&gt;&lt;img src="../images/beecrowd.svg" alt="" width="40" height="40"&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="nav-icon" href="https://codeforces.com/profile/Nabil_Wasir" target="_blank" rel="me noopener noreferrer" data-label="Codeforces" aria-label="Codeforces (opens in a new tab)"&gt;&lt;img src="../images/codeforces.svg" alt="" width="40" height="40"&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+    </section>
+    <section class="card" id="page-title">
+      <div class="card-head"><h2>Page title block</h2><button type="button" class="copy" data-target="code-page-title">Copy code</button></div>
+      <p class="what">Title, one-line intro and a dashed line. Used at the top of the Projects and Contact pages.</p>
+      <p class="needs">Needs: styles.css</p>
+      <div class="demo"><h1 class="page-title">Page title</h1>
+<p class="page-lead">One line that explains what this page is about.</p>
+<hr class="page-line" /></div>
+      <pre><code id="code-page-title">&lt;h1 class="page-title"&gt;Page title&lt;/h1&gt;
+&lt;p class="page-lead"&gt;One line that explains what this page is about.&lt;/p&gt;
+&lt;hr class="page-line" /&gt;</code></pre>
+    </section>
+    <section class="card" id="hero">
+      <div class="card-head"><h2>Home hero with portrait</h2><button type="button" class="copy" data-target="code-hero">Copy code</button></div>
+      <p class="what">Name, tagline, intro, buttons, and your photo (photo moves above the name on phones). The highlighted word uses &lt;span class="hl"&gt;.</p>
+      <p class="needs">Needs: styles.css, Styles/homeStyle.css</p>
+      <div class="demo"><div class="hero-grid">
+  <div class="hero">
+    <h1 class="name">First <span class="hl">Highlight</span> Last</h1>
+    <h2 class="about">Your one-line description goes here.</h2>
+    <hr class="home-line" />
+    <p class="home-description">
+      Two or three sentences about who you are and what you do.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="Pages/project.html">Primary button</a>
+      <a class="btn" href="Pages/contact.html">Secondary button</a>
+    </div>
+  </div>
+  <figure class="portrait">
+    <img src="../images/profile.webp" alt="Portrait of Your Name" width="720" height="900" fetchpriority="high" decoding="async" />
+  </figure>
+</div></div>
+      <pre><code id="code-hero">&lt;div class="hero-grid"&gt;
+  &lt;div class="hero"&gt;
+    &lt;h1 class="name"&gt;First &lt;span class="hl"&gt;Highlight&lt;/span&gt; Last&lt;/h1&gt;
+    &lt;h2 class="about"&gt;Your one-line description goes here.&lt;/h2&gt;
+    &lt;hr class="home-line" /&gt;
+    &lt;p class="home-description"&gt;
+      Two or three sentences about who you are and what you do.
+    &lt;/p&gt;
+    &lt;div class="actions"&gt;
+      &lt;a class="btn btn-primary" href="Pages/project.html"&gt;Primary button&lt;/a&gt;
+      &lt;a class="btn" href="Pages/contact.html"&gt;Secondary button&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;figure class="portrait"&gt;
+    &lt;img src="../images/profile.webp" alt="Portrait of Your Name" width="720" height="900" fetchpriority="high" decoding="async" /&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+    <section class="card" id="buttons">
+      <div class="card-head"><h2>Buttons and links</h2><button type="button" class="copy" data-target="code-buttons">Copy code</button></div>
+      <p class="what">Filled button, outlined button, a button group (wraps on small screens) and an underlined text link.</p>
+      <p class="needs">Needs: styles.css</p>
+      <div class="demo"><div class="actions">
+  <a class="btn btn-primary" href="#">Primary</a>
+  <a class="btn" href="#">Secondary</a>
+</div>
+<a class="text-link" href="#">Text link</a></div>
+      <pre><code id="code-buttons">&lt;div class="actions"&gt;
+  &lt;a class="btn btn-primary" href="#"&gt;Primary&lt;/a&gt;
+  &lt;a class="btn" href="#"&gt;Secondary&lt;/a&gt;
+&lt;/div&gt;
+&lt;a class="text-link" href="#"&gt;Text link&lt;/a&gt;</code></pre>
+    </section>
+    <section class="card" id="tags">
+      <div class="card-head"><h2>Tags (chips)</h2><button type="button" class="copy" data-target="code-tags">Copy code</button></div>
+      <p class="what">Small rounded labels for skills, stats or technologies.</p>
+      <p class="needs">Needs: styles.css</p>
+      <div class="demo"><ul class="tags">
+  <li>HTML</li><li>CSS</li><li>Python</li>
+</ul></div>
+      <pre><code id="code-tags">&lt;ul class="tags"&gt;
+  &lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;li&gt;Python&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+    </section>
+    <section class="card" id="skills-home">
+      <div class="card-head"><h2>Home section: heading + tags</h2><button type="button" class="copy" data-target="code-skills-home">Copy code</button></div>
+      <p class="what">A home-page section. The class reveal makes it fade in when scrolled to.</p>
+      <p class="needs">Needs: styles.css, Styles/homeStyle.css</p>
+      <div class="demo"><section class="home-section reveal" aria-labelledby="skills-heading">
+  <h3 id="skills-heading">Skills</h3>
+  <ul class="tags">
+    <li>HTML</li><li>CSS</li><li>Python</li>
+  </ul>
+</section></div>
+      <pre><code id="code-skills-home">&lt;section class="home-section reveal" aria-labelledby="skills-heading"&gt;
+  &lt;h3 id="skills-heading"&gt;Skills&lt;/h3&gt;
+  &lt;ul class="tags"&gt;
+    &lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;li&gt;Python&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;</code></pre>
+    </section>
+    <section class="card" id="work-list">
+      <div class="card-head"><h2>Home section: selected work list</h2><button type="button" class="copy" data-target="code-work-list">Copy code</button></div>
+      <p class="what">Rows with a dotted leader line and a year on the right. Remove the link tags for plain text rows.</p>
+      <p class="needs">Needs: styles.css, Styles/homeStyle.css</p>
+      <div class="demo"><section class="home-section reveal" aria-labelledby="work-heading">
+  <h3 id="work-heading">Selected work</h3>
+  <ul class="work-list">
+    <li class="row"><a class="row-title" href="https://example.com" target="_blank" rel="noopener noreferrer">Project name<span class="sr-only"> (opens in a new tab)</span></a><span class="leader"></span><span class="row-meta">2026</span></li>
+    <li class="row"><a class="row-title" href="https://example.com" target="_blank" rel="noopener noreferrer">Another project<span class="sr-only"> (opens in a new tab)</span></a><span class="leader"></span><span class="row-meta">2025</span></li>
+  </ul>
+  <a class="text-link" href="Pages/project.html">See all projects</a>
+</section></div>
+      <pre><code id="code-work-list">&lt;section class="home-section reveal" aria-labelledby="work-heading"&gt;
+  &lt;h3 id="work-heading"&gt;Selected work&lt;/h3&gt;
+  &lt;ul class="work-list"&gt;
+    &lt;li class="row"&gt;&lt;a class="row-title" href="https://example.com" target="_blank" rel="noopener noreferrer"&gt;Project name&lt;span class="sr-only"&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;&lt;span class="leader"&gt;&lt;/span&gt;&lt;span class="row-meta"&gt;2026&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="row"&gt;&lt;a class="row-title" href="https://example.com" target="_blank" rel="noopener noreferrer"&gt;Another project&lt;span class="sr-only"&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;&lt;span class="leader"&gt;&lt;/span&gt;&lt;span class="row-meta"&gt;2025&lt;/span&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;a class="text-link" href="Pages/project.html"&gt;See all projects&lt;/a&gt;
+&lt;/section&gt;</code></pre>
+    </section>
+    <section class="card" id="project-group">
+      <div class="card-head"><h2>Projects: group with project cards</h2><button type="button" class="copy" data-target="code-project-group">Copy code</button></div>
+      <p class="what">A titled group (two columns on desktop). Duplicate the &lt;li class="project"&gt; block for more projects; keep newest first.</p>
+      <p class="needs">Needs: styles.css, Styles/projectStyles.css</p>
+      <div class="demo"><section class="project-group" aria-labelledby="group-heading">
+  <h2 id="group-heading">Group name</h2>
+  <hr />
+  <ul class="project-list">
+    <li class="project reveal">
+      <div class="row"><a class="row-title" href="https://example.com" target="_blank" rel="noopener noreferrer">Project name<span class="sr-only"> (opens in a new tab)</span></a><span class="leader"></span><span class="row-meta">2026</span></div>
+      <p class="project-desc">One sentence describing the project.</p>
+      <div class="project-meta"><ul class="tags"><li>Java</li></ul><span class="project-source">GitHub</span></div>
+    </li>
+    <li class="project reveal">
+      <div class="row"><a class="row-title" href="https://example.com" target="_blank" rel="noopener noreferrer">Older project<span class="sr-only"> (opens in a new tab)</span></a><span class="leader"></span><span class="row-meta">2024</span></div>
+      <p class="project-desc">One sentence describing the project.</p>
+      <div class="project-meta"><ul class="tags"><li>HTML</li><li>CSS</li></ul><span class="project-source">Live site</span></div>
+    </li>
+  </ul>
+</section></div>
+      <pre><code id="code-project-group">&lt;section class="project-group" aria-labelledby="group-heading"&gt;
+  &lt;h2 id="group-heading"&gt;Group name&lt;/h2&gt;
+  &lt;hr /&gt;
+  &lt;ul class="project-list"&gt;
+    &lt;li class="project reveal"&gt;
+      &lt;div class="row"&gt;&lt;a class="row-title" href="https://example.com" target="_blank" rel="noopener noreferrer"&gt;Project name&lt;span class="sr-only"&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;&lt;span class="leader"&gt;&lt;/span&gt;&lt;span class="row-meta"&gt;2026&lt;/span&gt;&lt;/div&gt;
+      &lt;p class="project-desc"&gt;One sentence describing the project.&lt;/p&gt;
+      &lt;div class="project-meta"&gt;&lt;ul class="tags"&gt;&lt;li&gt;Java&lt;/li&gt;&lt;/ul&gt;&lt;span class="project-source"&gt;GitHub&lt;/span&gt;&lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li class="project reveal"&gt;
+      &lt;div class="row"&gt;&lt;a class="row-title" href="https://example.com" target="_blank" rel="noopener noreferrer"&gt;Older project&lt;span class="sr-only"&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;&lt;span class="leader"&gt;&lt;/span&gt;&lt;span class="row-meta"&gt;2024&lt;/span&gt;&lt;/div&gt;
+      &lt;p class="project-desc"&gt;One sentence describing the project.&lt;/p&gt;
+      &lt;div class="project-meta"&gt;&lt;ul class="tags"&gt;&lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;/ul&gt;&lt;span class="project-source"&gt;Live site&lt;/span&gt;&lt;/div&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;</code></pre>
+    </section>
+    <section class="card" id="profile-block">
+      <div class="card-head"><h2>Qualifications: title + profile block</h2><button type="button" class="copy" data-target="code-profile-block">Copy code</button></div>
+      <p class="what">Page title with your name, department/line and contact links under it.</p>
+      <p class="needs">Needs: styles.css, Styles/qualificationStyles.css</p>
+      <div class="demo"><div class="page-head">
+  <h1 class="page-title">Qualifications</h1>
+  <div class="q-profile">
+    <p class="q-name">Your Full Name</p>
+    <p>Department, faculty, university, city</p>
+    <p><a class="text-link" href="mailto:you@example.com">you@example.com</a> | <a class="text-link" href="tel:+8800000000000">+8800000000000</a></p>
+  </div>
+</div></div>
+      <pre><code id="code-profile-block">&lt;div class="page-head"&gt;
+  &lt;h1 class="page-title"&gt;Qualifications&lt;/h1&gt;
+  &lt;div class="q-profile"&gt;
+    &lt;p class="q-name"&gt;Your Full Name&lt;/p&gt;
+    &lt;p&gt;Department, faculty, university, city&lt;/p&gt;
+    &lt;p&gt;&lt;a class="text-link" href="mailto:you@example.com"&gt;you@example.com&lt;/a&gt; | &lt;a class="text-link" href="tel:+8800000000000"&gt;+8800000000000&lt;/a&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+    <section class="card" id="timeline">
+      <div class="card-head"><h2>Qualifications: education timeline</h2><button type="button" class="copy" data-target="code-timeline">Copy code</button></div>
+      <p class="what">Vertical dashed timeline. Newest first. Duplicate the &lt;li&gt; for more entries.</p>
+      <p class="needs">Needs: styles.css, Styles/qualificationStyles.css</p>
+      <div class="demo"><section class="q-section" aria-labelledby="edu-heading">
+  <h2 id="edu-heading">Education</h2>
+  <ol class="timeline">
+    <li class="reveal">
+      <h3 class="entry-title">Degree or certificate name</h3>
+      <p class="entry-sub">Institution</p>
+      <p class="entry-detail">Year or expected graduation</p>
+    </li>
+    <li class="reveal">
+      <h3 class="entry-title">Earlier certificate</h3>
+      <p class="entry-sub">School</p>
+      <p class="entry-detail">2022</p>
+    </li>
+  </ol>
+</section></div>
+      <pre><code id="code-timeline">&lt;section class="q-section" aria-labelledby="edu-heading"&gt;
+  &lt;h2 id="edu-heading"&gt;Education&lt;/h2&gt;
+  &lt;ol class="timeline"&gt;
+    &lt;li class="reveal"&gt;
+      &lt;h3 class="entry-title"&gt;Degree or certificate name&lt;/h3&gt;
+      &lt;p class="entry-sub"&gt;Institution&lt;/p&gt;
+      &lt;p class="entry-detail"&gt;Year or expected graduation&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li class="reveal"&gt;
+      &lt;h3 class="entry-title"&gt;Earlier certificate&lt;/h3&gt;
+      &lt;p class="entry-sub"&gt;School&lt;/p&gt;
+      &lt;p class="entry-detail"&gt;2022&lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/section&gt;</code></pre>
+    </section>
+    <section class="card" id="skills-q">
+      <div class="card-head"><h2>Qualifications: skills section</h2><button type="button" class="copy" data-target="code-skills-q">Copy code</button></div>
+      <p class="what">Left label, tags on the right (stacked on phones).</p>
+      <p class="needs">Needs: styles.css, Styles/qualificationStyles.css</p>
+      <div class="demo"><section class="q-section" aria-labelledby="q-skills-heading">
+  <h2 id="q-skills-heading">Skills</h2>
+  <ul class="tags reveal"><li>HTML</li><li>CSS</li><li>Python</li></ul>
+</section></div>
+      <pre><code id="code-skills-q">&lt;section class="q-section" aria-labelledby="q-skills-heading"&gt;
+  &lt;h2 id="q-skills-heading"&gt;Skills&lt;/h2&gt;
+  &lt;ul class="tags reveal"&gt;&lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;li&gt;Python&lt;/li&gt;&lt;/ul&gt;
+&lt;/section&gt;</code></pre>
+    </section>
+    <section class="card" id="experience">
+      <div class="card-head"><h2>Qualifications: experience entries</h2><button type="button" class="copy" data-target="code-experience">Copy code</button></div>
+      <p class="what">Each entry: name, one-line label, stat tags and a profile link. Duplicate the inner &lt;div class="reveal"&gt; for more.</p>
+      <p class="needs">Needs: styles.css, Styles/qualificationStyles.css</p>
+      <div class="demo"><section class="q-section" aria-labelledby="exp-heading">
+  <h2 id="exp-heading">Experience</h2>
+  <div class="stack">
+    <div class="reveal">
+      <h3 class="entry-title">Platform or employer</h3>
+      <p class="entry-sub">Short label</p>
+      <ul class="tags"><li>Stat one</li><li>Stat two</li></ul>
+      <p class="entry-detail"><a class="text-link" href="https://example.com" target="_blank" rel="noopener noreferrer">View profile<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </div>
+    <div class="reveal">
+      <h3 class="entry-title">Another platform</h3>
+      <p class="entry-sub">Short label</p>
+      <ul class="tags"><li>Stat one</li></ul>
+      <p class="entry-detail"><a class="text-link" href="https://example.com" target="_blank" rel="noopener noreferrer">View profile<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </div>
+  </div>
+</section></div>
+      <pre><code id="code-experience">&lt;section class="q-section" aria-labelledby="exp-heading"&gt;
+  &lt;h2 id="exp-heading"&gt;Experience&lt;/h2&gt;
+  &lt;div class="stack"&gt;
+    &lt;div class="reveal"&gt;
+      &lt;h3 class="entry-title"&gt;Platform or employer&lt;/h3&gt;
+      &lt;p class="entry-sub"&gt;Short label&lt;/p&gt;
+      &lt;ul class="tags"&gt;&lt;li&gt;Stat one&lt;/li&gt;&lt;li&gt;Stat two&lt;/li&gt;&lt;/ul&gt;
+      &lt;p class="entry-detail"&gt;&lt;a class="text-link" href="https://example.com" target="_blank" rel="noopener noreferrer"&gt;View profile&lt;span class="sr-only"&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="reveal"&gt;
+      &lt;h3 class="entry-title"&gt;Another platform&lt;/h3&gt;
+      &lt;p class="entry-sub"&gt;Short label&lt;/p&gt;
+      &lt;ul class="tags"&gt;&lt;li&gt;Stat one&lt;/li&gt;&lt;/ul&gt;
+      &lt;p class="entry-detail"&gt;&lt;a class="text-link" href="https://example.com" target="_blank" rel="noopener noreferrer"&gt;View profile&lt;span class="sr-only"&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+    </section>
+    <section class="card" id="details">
+      <div class="card-head"><h2>Contact: details rows</h2><button type="button" class="copy" data-target="code-details">Copy code</button></div>
+      <p class="what">Label, dotted leader and value. Works for email, phone, location, or any key/value pair.</p>
+      <p class="needs">Needs: styles.css, Styles/contactStyles.css</p>
+      <div class="demo"><ul class="details">
+  <li class="row"><span class="label">Email</span><span class="leader"></span><span class="row-meta"><a href="mailto:you@example.com">you@example.com</a></span></li>
+  <li class="row"><span class="label">Phone</span><span class="leader"></span><span class="row-meta"><a href="tel:+8800000000000">+880 0000 000000</a></span></li>
+  <li class="row"><span class="label">Location</span><span class="leader"></span><span class="row-meta">City, Country</span></li>
+</ul></div>
+      <pre><code id="code-details">&lt;ul class="details"&gt;
+  &lt;li class="row"&gt;&lt;span class="label"&gt;Email&lt;/span&gt;&lt;span class="leader"&gt;&lt;/span&gt;&lt;span class="row-meta"&gt;&lt;a href="mailto:you@example.com"&gt;you@example.com&lt;/a&gt;&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="row"&gt;&lt;span class="label"&gt;Phone&lt;/span&gt;&lt;span class="leader"&gt;&lt;/span&gt;&lt;span class="row-meta"&gt;&lt;a href="tel:+8800000000000"&gt;+880 0000 000000&lt;/a&gt;&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="row"&gt;&lt;span class="label"&gt;Location&lt;/span&gt;&lt;span class="leader"&gt;&lt;/span&gt;&lt;span class="row-meta"&gt;City, Country&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+    </section>
+    <section class="card" id="form">
+      <div class="card-head"><h2>Contact: message form</h2><button type="button" class="copy" data-target="code-form">Copy code</button></div>
+      <p class="what">Works with Netlify Forms (data-netlify) and script.js (shows success or an email fallback). Change the fallback email inside script.js.</p>
+      <p class="needs">Needs: styles.css, Styles/contactStyles.css, script.js</p>
+      <div class="demo"><form class="form" id="contact-form" name="contact" method="POST" action="/Pages/contact.html" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="contact" />
+  <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+  <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required /></div>
+  <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+  <div class="field"><label for="f-subject">Subject</label><input id="f-subject" name="subject" type="text" /></div>
+  <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" required></textarea></div>
+  <button class="btn btn-primary" type="submit">Send message</button>
+  <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+</form></div>
+      <pre><code id="code-form">&lt;form class="form" id="contact-form" name="contact" method="POST" action="/Pages/contact.html" data-netlify="true" netlify-honeypot="bot-field"&gt;
+  &lt;input type="hidden" name="form-name" value="contact" /&gt;
+  &lt;p class="hp"&gt;&lt;label&gt;Leave this empty &lt;input name="bot-field" tabindex="-1" autocomplete="off" /&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;div class="field"&gt;&lt;label for="f-name"&gt;Name&lt;/label&gt;&lt;input id="f-name" name="name" type="text" autocomplete="name" required /&gt;&lt;/div&gt;
+  &lt;div class="field"&gt;&lt;label for="f-email"&gt;Email&lt;/label&gt;&lt;input id="f-email" name="email" type="email" autocomplete="email" required /&gt;&lt;/div&gt;
+  &lt;div class="field"&gt;&lt;label for="f-subject"&gt;Subject&lt;/label&gt;&lt;input id="f-subject" name="subject" type="text" /&gt;&lt;/div&gt;
+  &lt;div class="field"&gt;&lt;label for="f-message"&gt;Message&lt;/label&gt;&lt;textarea id="f-message" name="message" required&gt;&lt;/textarea&gt;&lt;/div&gt;
+  &lt;button class="btn btn-primary" type="submit"&gt;Send message&lt;/button&gt;
+  &lt;p class="form-status" id="form-status" role="status" aria-live="polite"&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre>
+    </section>
+    <section class="card" id="cta">
+      <div class="card-head"><h2>Call-to-action block</h2><button type="button" class="copy" data-target="code-cta">Copy code</button></div>
+      <p class="what">A closing prompt with two buttons, used at the bottom of the Qualifications page.</p>
+      <p class="needs">Needs: styles.css, Styles/qualificationStyles.css</p>
+      <div class="demo"><div class="q-cta">
+  <p>Want to get in touch?</p>
+  <div class="actions"><a class="btn btn-primary" href="../Pages/contact.html">Contact me</a><a class="btn" href="../Pages/project.html">View projects</a></div>
+</div></div>
+      <pre><code id="code-cta">&lt;div class="q-cta"&gt;
+  &lt;p&gt;Want to get in touch?&lt;/p&gt;
+  &lt;div class="actions"&gt;&lt;a class="btn btn-primary" href="../Pages/contact.html"&gt;Contact me&lt;/a&gt;&lt;a class="btn" href="../Pages/project.html"&gt;View projects&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+    <section class="card" id="footer">
+      <div class="card-head"><h2>Footer</h2><button type="button" class="copy" data-target="code-footer">Copy code</button></div>
+      <p class="what">Last element inside &lt;main&gt;.</p>
+      <p class="needs">Needs: styles.css</p>
+      <div class="demo"><footer class="site-footer"><p>&copy; 2026 Your Name. Short line about you.</p></footer></div>
+      <pre><code id="code-footer">&lt;footer class="site-footer"&gt;&lt;p&gt;&amp;copy; 2026 Your Name. Short line about you.&lt;/p&gt;&lt;/footer&gt;</code></pre>
+    </section>
+    <section class="card" id="extras">
+      <div class="card-head"><h2>Extra blocks (what Customize's + Add inserts)</h2><button type="button" class="copy" data-target="code-extras">Copy code</button></div>
+      <p class="what">Free-form section, heading, divider, spacer, image and an info row. These are the same blocks the on-page editor adds.</p>
+      <p class="needs">Needs: styles.css</p>
+      <div class="demo"><section class="ce-section">
+  <h2>New section</h2>
+  <p>Write something here.</p>
+</section>
+
+<h2 class="ce-heading">New heading</h2>
+
+<hr class="ce-divider">
+
+<div class="ce-spacer" aria-hidden="true"></div>
+
+<img class="ce-img" src="../images/profile.webp" alt="Describe the image" width="360" height="450"></div>
+      <pre><code id="code-extras">&lt;section class="ce-section"&gt;
+  &lt;h2&gt;New section&lt;/h2&gt;
+  &lt;p&gt;Write something here.&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;h2 class="ce-heading"&gt;New heading&lt;/h2&gt;
+
+&lt;hr class="ce-divider"&gt;
+
+&lt;div class="ce-spacer" aria-hidden="true"&gt;&lt;/div&gt;
+
+&lt;img class="ce-img" src="../images/profile.webp" alt="Describe the image" width="360" height="450"&gt;</code></pre>
+    </section>
+    <section class="card" id="align">
+      <div class="card-head"><h2>Alignment attribute</h2><button type="button" class="copy" data-target="code-align">Copy code</button></div>
+      <p class="what">Add data-align="left", "center" or "right" to almost any block (text, buttons, tags, rows). This is what the editor's alignment buttons set.</p>
+      <p class="needs">Needs: styles.css</p>
+      <div class="demo"><p data-align="center">This paragraph is centered.</p>
+<div class="actions" data-align="right"><a class="btn" href="#">Right-aligned button</a></div>
+<ul class="tags" data-align="center"><li>Centered</li><li>tags</li></ul></div>
+      <pre><code id="code-align">&lt;p data-align="center"&gt;This paragraph is centered.&lt;/p&gt;
+&lt;div class="actions" data-align="right"&gt;&lt;a class="btn" href="#"&gt;Right-aligned button&lt;/a&gt;&lt;/div&gt;
+&lt;ul class="tags" data-align="center"&gt;&lt;li&gt;Centered&lt;/li&gt;&lt;li&gt;tags&lt;/li&gt;&lt;/ul&gt;</code></pre>
+    </section>
+    <section class="card" id="tokens">
+      <div class="card-head"><h2>Colors and fonts</h2><button type="button" class="copy" data-target="code-tokens">Copy code</button></div>
+      <p class="what">Change these values in <code>styles.css</code> to restyle the whole site. Fonts: Poppins (italic) for names and titles, Belleza for headings, Cantarell for text.</p>
+      <div class="demo"><div class="swatches">
+        <div class="sw"><i style="background:var(--color-background)"></i>--color-background</div>
+        <div class="sw"><i style="background:var(--color-primary)"></i>--color-primary</div>
+        <div class="sw"><i style="background:var(--color-secondary)"></i>--color-secondary</div>
+        <div class="sw"><i style="background:var(--color-accent)"></i>--color-accent</div>
+        <div class="sw"><i style="background:var(--color-highlight)"></i>--color-highlight</div>
+      </div></div>
+      <pre><code id="code-tokens">:root {
+  color-scheme: dark;
+  --color-background: #161616;
+  --color-primary: #1f1f1f;
+  --color-secondary: #ffffff;
+  --color-accent: #a0a0a0;
+  --color-line: #9f9f9f;
+  --color-border: #222222;
+  --color-highlight: rgb(255, 154, 158);
+  --color-on-highlight: #161616;
+  --color-soft-line: rgba(159, 159, 159, 0.28);
+  --nav-shadow: 0 0 20px -3px rgba(0, 0, 0, 0.7);
+
+  --gutter: clamp(20px, 6vw, 64px);
+  --content-width: 1080px;
+  --nav-space: 110px;
+  --icon-size: 40px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-background: #fcfcfc;
+  --color-primary: #f0f0f0;
+  --color-secondary: #171717;
+  --color-accent: #6b6b6b;
+  --color-line: #9f9f9f;
+  --color-border: transparent;
+  --color-highlight: #c2364f;
+  --color-on-highlight: #ffffff;
+  --color-soft-line: rgba(0, 0, 0, 0.18);
+  --nav-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.28);
+}</code></pre>
+    </section>
+  </main>
+  <script>
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest(".copy");
+      if (b) {
+        var el = document.getElementById(b.getAttribute("data-target")), text = el.textContent;
+        function ok() { var o = b.textContent; b.textContent = "Copied"; b.classList.add("done"); setTimeout(function () { b.textContent = o; b.classList.remove("done"); }, 1400); }
+        function fallback() { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); ok(); } catch (x) {} s.removeAllRanges(); }
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+      }
+      if (e.target.closest("#tpl-theme")) {
+        var r = document.documentElement, next = r.getAttribute("data-theme") === "light" ? "dark" : "light";
+        r.setAttribute("data-theme", next); try { localStorage.setItem("theme", next); } catch (x) {}
+      }
+      var a = e.target.closest(".demo a"); if (a && a.getAttribute("href") !== null) e.preventDefault();
+    });
+    var tg = document.querySelector(".demo .brand"), lg = document.querySelector(".demo .logo");
+    if (lg) lg.addEventListener("click", function () { tg.classList.toggle("open"); });
+  </script>
+</body>
+</html>

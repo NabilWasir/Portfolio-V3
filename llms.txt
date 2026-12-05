@@ -1,0 +1,17 @@
+# Nabil Wasir (Gazi Nabil Wasir Rahin) - Web Developer Portfolio
+
+## About
+Nabil Wasir, also written Gazi Nabil Wasir Rahin, is a web developer based in Dhaka, Bangladesh, skilled in HTML, CSS, C++, Java and Python. Studying B.Sc. in Computer Science and Engineering at American International University Bangladesh (expected 2029).
+
+## Pages
+- Home: https://nabilwasir.netlify.app/index.html
+- Projects: https://nabilwasir.netlify.app/Pages/project.html
+- Qualifications: https://nabilwasir.netlify.app/Pages/qualification.html
+- Contact: https://nabilwasir.netlify.app/Pages/contact.html
+
+## Social Links
+- GitHub: https://github.com/NabilWasir
+- Frontend Mentor: https://www.frontendmentor.io/profile/NabilWasir
+- Codeforces: https://codeforces.com/profile/Nabil_Wasir
+- Beecrowd: https://judge.beecrowd.com/en/profile/1178637
+- Facebook: https://www.facebook.com/nabilwasir/

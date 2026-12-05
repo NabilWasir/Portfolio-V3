@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /netlify/
+Disallow: /templates/
+
+Sitemap: https://nabilwasir.netlify.app/sitemap.xml
